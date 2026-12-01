@@ -1,0 +1,179 @@
+
+
+
+
+in java, defualt value is double , we write f for float 
+
+variales can have : 
+underscore 
+Captial starting
+camelCasing 
+pascalCasing
+
+cannott start wih dollar,or underscore or number
+
+
+
+byte -> 8bits -> 2 ^ 8
+short -> 16bits -> 2^16
+char -> 16bits
+int -> 32
+long -> 64bits
+float -> 32bits
+doubel -> 64bits
+boolean -> 
+
+
+
+
+Q.
+type conversion in float,int
+consider : 5/2 (does integer division)
+
+valid ones : 5.0/2 , 5.0f/2 ,  (float)5/2 
+
+
+var in java : (cannot use var on variable without iniitilier)
+var can be specified while declaring the variable and value should be assigned 
+during initialization (and if seperaet data type variable used later afer differen data ttype 
+assignment then error  )
+
+implicit type casting ( widening conversion ) : 
+byte->short->int->long->float->double
+char->int 
+
+
+In Java, integer value cannot be used as relational expression
+eg : if(10){} <- wrong 
+
+
+
+primitive types in Java : (has no methods , and not null)
+stirng,int,boolean,byte,short,long,double,float,char
+if copied , have indpeedent values 
+
+2. Non-primitive / Reference data types (has  methods , and can be null)
+
+String
+Arras
+Classes and objects
+Enums
+Interfaces
+
+
+
+
+switch case 1 : 
+
+
+String cardType = "business"; 
+
+int creditScore = switch (cardType) { 
+    case "Premium"-> 750; 
+    case "Commercial","business" -> 600; 
+    default -> throw new IllegalArgumentException("Invalid card:    " + cardType); 
+}; 
+assigning the result of a switch expression to a variable ; use semi colon 
+
+case 2 : 
+
+String day = null;  // Q : null pointer exception 
+    switch (day) {
+        case "Monday":
+            System.out.println("Start of week");
+            break;
+
+        case "Sunday":
+            System.out.println("Weekend");
+            break;
+    }
+
+
+case 3 : 
+if break not writed , immeditate next cases will also get executed
+
+
+case 4 : 
+modern syntax requires no break explicitlu
+
+int number = 2;
+switch (number) {
+    case 1 -> System.out.println("One");
+    case 2 -> System.out.println("Two");
+    case 3 -> System.out.println("Three");
+}
+
+
+
+normally switch gives a value back, and that value gets stored in result
+if we wan  store teh result in varible instead of manually 
+asggining and break then use yeild : 
+
+String result = switch (2) {
+    case 2 -> {
+        yield "Hello";
+    }
+    default ->
+        "Unknown";
+};
+
+
+In Java, without a break statement, execution continues through the remaining cases, even if their case labels don't match. This is called fall-through.
+
+public static void main(String args[]) {
+        int numA = 1, numB = -1;
+        switch(numA) {
+            case 1: 
+                numB = 1;
+            case 2: 
+                numB = 2;
+            default:
+                numB = 0;
+        }
+        System.out.println("numB = " + numB);
+    }
+
+
+
+Case labels must be compile-time constants
+Duplicate case values are not allowed
+
+not allowed : 
+case new String("Hi"):
+case Math.random()
+case 10/0
+
+
+
+Important concept: Short-circuit evaluation (if else )
+
+Consider this condition:
+(++num1 > 2) && (++num2 > 2)
+
+With &&, Java follows this rule:
+    If the left condition is false, the right condition is NOT evaluated.
+    If the left condition is true, the right condition is evaluated
+
+EG: 
+
+int num1 = 0;
+    int num2 = 0;
+
+    for (int var = 0; var < 5; var++) {
+        if ((++num1 > 2) && (++num2 > 2)) {
+            num1++;
+        }
+    }
+
+    System.out.println(num1 + " and " + num2);
+
+answer : 6 3 
+
+
+
+
+
+
+
+
+
