@@ -1,4 +1,6 @@
 
+import java.util.regex.Pattern;
+
 public class Learn {
 
     public static void main(String[] args) {
@@ -21,5 +23,19 @@ public class Learn {
                 "Unknown";
         };
         System.err.println("Result: " + result);
+
+        String regex = "Hello";
+        System.out.println(Pattern.matches(regex, "Hello"));
+
+        String chained = "Lets-break-this-chain-and-be-free-!";
+        regex = "-";
+        String[] free = chained.split(regex);
+        for (String c : free) {
+            System.out.println(c);
+        }
+
+        String emailIdRegex = "([A-Za-z0-9-_]+)[@]([a-z]+)[.](com|org)";
+
     }
+
 }

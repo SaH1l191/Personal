@@ -176,4 +176,163 @@ answer : 6 3
 
 
 
+REGEX : java
+
+The Regex API (java.util.regex) provides the necessary classes and interfaces for working with regular expressions
+
+matches(),
+System.out.println(Pattern.matches(regex, input));
+
+
+split():
+
+String chainedString = "Lets-break-this-chain-and-be-free-!";
+String regex = "-";
+//split()divides the String and stores them in a Array of String
+String[] freeString = chainedString.split(regex);
+
+nameRegex (with Spaces in between if more than one word )
+String nameRegex = "([A-Za-z ]+)";
+
+String emailIdRegex = "([A-Za-z0-9-_]+)[@]([a-z]+)[.](com|org)";
+//can contain lower,upper,no also _,-allowed  , + only check if any 1 is satisfied in the preceding expression
+
+//  [^] => matches any char not written there (not operator)
+eg : [^xyz]
+
+
+// () =>groups expressions to form sub-expressiosn
+
+\n => 
+
+
+. => 
+The dot . is a metacharacter.
+It matches almost any single character, except line terminators by default.
+
+String regex = "a.c";
+This means:
+    First character must be a.
+    Second character can be almost anything except a line terminator.(no of dots -> no of empty places,if missing then false)
+    Third character must be c.
+
+\n => newline 
+
+but in java we write => \\n , java compiles to \n regx pattern 
+String regex = "Hello\\nWorld";
+
+The Regex engine receives:
+Hello\nWorld
+
+
+If Regex requires \d, Java requires "\\d".
+If Regex requires \n, Java requires "\\n".
+If Regex requires \., Java requires "\\.".
+
+? -> matches preceding 0 or more times 
+Ba?it => matches Bait , Bait
+
+
+{n}
+Exactly n times
+[0-9]{3}
+EG : 123
+
+
+{n,}
+At least n times
+[0-9]{2,}
+EG: 12, 1234
+
+
+
+{n,m}
+Between n and m times
+[0-9]{2,4}
+EG: 12, 1234
+
+
+
+? -> 0 or one 
+EG : a or empty
+
++ => one or more
+* -> zero or more 
+
+\w : matches word character
+Uppercase letters (A-Z)
+Lowercase letters (a-z)
+Digits (0-9)
+Underscore (_)
+
+[A-Za-z0-9_]  &  \\w  are equal 
+
+
+\W -> opposie 
+equivalent regex -> [^A-Za-z0-9_]
+
+
+
+\d -> matchs digit from 0 to 9 
+\D – Non-digits
+\s matches whitespace characters.
+\S – Non-whitespace characters
+
+
+Q. to search pattern App inside Application : 
+
+String searchStr = "Application";
+String regexStr = "App.*";
+System.out.println(searchStr.matches(regexStr)) //true 
+
+
+Q
+String searchStr = "M4thematics";
+String regexStr = "M\\dt.*";
+
+.* → Matches zero or more of any character (except line terminators by default).
+
+
+
+\1 , \2 meaning : 
+Q
+String repeatRegex = "([A-Za-z0-9]+) (\\d+) ([A-Z]+) [:] \\1 \\2 \\3";
+String repeatStr = "Tom123 9090 JERRY : Tom123 9090 JERRY";
+It means: match the exact same characters that were captured by the first capturing group (...).
+
+"\\1" refers to the first group
+"([A-Za-z0-9])", "\\2" refers to "(\\d+)"
+"\\3" refers to "([A-Z]+)"
+
+
+Literal dot | "\\." | Actual dot
+
+
+Match exactly 5 digits -> "\\d{5}"
+Match a username containing letters, digits and underscores, with at least one character -> "\\w+"
+
+Match strings that do not contain x, y or z -> [^xyz]*
+Match a literal dot (.) -> \\.
+
+
+Q.
+"[\w]+ [\w]+ [\w]+" -> matches 3 sets of alphanumeric characters with exctly 2 spaces 
+
+
+Q
+given string : 
+B-FD76-645-HX
+matches 
+regex : 
+B\W\w+\W\w+-[A-Z]X
+
+
+Q
+[\w&&[^\s]] matches exactly ONE word character
+
+
+
+
+
+
 
