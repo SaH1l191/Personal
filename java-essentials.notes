@@ -172,6 +172,92 @@ answer : 6 3
 
 
 
+Java wrapper classes
+consider : 
+Set<Integer> numbers = new HashSet<>();
+
+Set is an interface, and Integer is its element type.
+Creates an object by calling a constructor
+The concrete class of the object being created. It implements Set
+
+The diamond operator.Java infers the generic type argument, Integer, from the declaration.
+
+The constructor’s argument list. Here it is empty, so Java calls
+calls the no-argument constructor.
+
+
+left side controls what methods you can call through the variable.
+The right side supplies the implementation.
+
+
+
+A wrapper class lets a primitive value be represented as an object
+Wrapper classes are immutable , belong to java.lang
+ 
+
+EG : int => Integer & so on for each primitive 
+
+A wrapper variable can also hold null, which can represent a missing value.
+
+
+Use primitives for ordinary calculations.
+Use wrappers when an API requires an object,
+such as in List<Integer>, Set<Character>, or Map<String, Double>.
+
+
+
+Autoboxing and Unboxing := 
+int value = 10;
+Integer boxed = value;   // Autoboxing: int → Integer
+int unboxed = boxed;     // Unboxing: Integer → int
+
+
+int val = Integer.valueOf(3); => autoboxing 
+
+
+
+// parseInt(), valueOf(), and intValue()
+
+//Integer.parseInt("123") takes a String as input and 
+// converts it into a primitive int value (123).
+
+//Integer.valueOf("123") takes a String as input and 
+// returns an Integer wrapper object representing 123
+
+// Integer.valueOf(123) takes a primitive int as
+ input and returns an Integer wrapper object representing 123
+
+
+Integer.toString(123) takes a primitive int as input and converts 
+it into its String representation ("123").
+
+
+//Invalid numeric text such as "12a" causes NumberFormatException
+
+
+//converting Integer to Long 
+
+Integer phoneNo = 3312341234;
+long primiiveLong = phoneNo.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
