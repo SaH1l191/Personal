@@ -1,9 +1,12 @@
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.BinaryOperator;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.IntUnaryOperator;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
@@ -277,7 +280,236 @@ public class Practice {
         System.out.println(mul.applyAsDouble(10.0, 20.0));
 
 
+        //egs : 
+        Predicate<Integer> greaterThan40 = n -> n > 40;
 
+    Predicate<Integer> lessThan90 = n -> n < 90;
+
+    Predicate<Integer> res =
+        greaterThan40.and(lessThan90);
+
+    System.out.println(res.test(60));
+    System.out.println(res.test(95));
+    Predicate<Integer> positive = n -> n > 0;
+
+    System.out.println(positive.negate().test(5));
+            Function<String, String> upper =
+        s -> s.toUpperCase();
+
+    Function<String, String> addText =
+        s -> s + " JAVA";
+
+    Function<String, String> finalResult =
+        upper.andThen(addText);
+
+    System.out.println(finalResult.apply("hello"));
+
+    // Capturing outside variables
+
+    // This is an important Java interview and exam topic.
+
+    // A lambda can access local variables declared outside it.
+
+    // But the local variable must be final or effectively final.
+    // Example 1: Effectively final variable
+    // java
+
+    
+    // int bonus = 10;
+    // IntUnaryOperator addBonus =
+    // marks -> marks + bonus;
+    // System.out.println(addBonus.applyAsInt(50));
+    //  //60 output 
+
+    // //but in this eg : 
+    // int bonus = 10;
+
+    // IntUnaryOperator addBonus =
+    //     marks -> marks + bonus;
+    // bonus = 20;  // Error
+    // Because the lambda captures bonus, and we later reassign it.
+    // Java does not allow this.
+
+    //EG : 
+    List<String> saved = new ArrayList<>();
+
+Consumer<String> save =
+    name -> saved.add(name);
+
+save.accept("Kai");
+save.accept("Raj");
+
+System.out.println(saved);
+
+// Output:
+// text
+
+// [Kai, Raj]
+
+// Why does this work?
+
+// Because:
+// java
+
+// saved.add(name);
+
+// Changes the contents of the list, not the reference stored in saved.
+
+// Think of it this way:
+
+//     Reassigning the local variable is not allowed.
+
+//     Modifying the object it refers to is allowed (provided the object supports modification).
+
+// Example 4: What about this keyword?
+
+// Inside a lambda, this refers to the enclosing object.
+
+// It does not refer to a new object created for the lambda.
+// 7. Method References (::)
+
+// Method references are a shorter way of writing certain lambda expressions.
+
+// Suppose you have:
+// java
+
+// s -> Integer.parseInt(s)
+
+// You can write:
+// java
+
+// Integer::parseInt
+
+// Both do the same thing.
+
+// There are four common types.
+// A. Static method reference
+// java
+
+// Function<String, Integer> convert =
+//     Integer::parseInt;
+
+// System.out.println(convert.apply("100"));
+
+// Output:
+// text
+
+// 100
+
+// Equivalent lambda:
+// java
+
+// s -> Integer.parseInt(s)
+
+// B. Instance method reference on a specific object
+// java
+
+// Consumer<String> print =
+//     System.out::println;
+
+// print.accept("Hello Java");
+
+// Output:
+// text
+
+// Hello Java
+
+// Equivalent lambda:
+// java
+
+// s -> System.out.println(s)
+
+// Here, System.out is the existing object.
+// C. Instance method reference on the input object
+// java
+
+// Function<String, Integer> length =
+//     String::length;
+
+// System.out.println(length.apply("Java"));
+
+// Output:
+// text
+
+// 4
+
+// Equivalent lambda:
+// java
+
+// s -> s.length()
+
+// Here, the input String itself becomes the object on which length() is called.
+// D. Constructor reference
+// java
+
+// Supplier<ArrayList<String>> list =
+//     ArrayList::new;
+
+// ArrayList<String> result = list.get();
+
+// result.add("Java");
+
+// System.out.println(result);
+
+// Output:
+// text
+
+// [Java]
+
+// Equivalent lambda:
+// java
+
+// () -> new ArrayList<>()
+
+// 8. Method references can receive arguments
+
+// Java automatically passes the arguments to the referenced method.
+
+// Example 1:
+// java
+
+// ToIntFunction<String> decimal =
+//     Integer::parseInt;
+
+// System.out.println(decimal.applyAsInt("12"));
+
+// Output:
+// text
+
+// 12
+
+// Example 2:
+// java
+
+// IntBinaryOperator max = Math::max;
+
+// System.out.println(max.applyAsInt(4, 7));
+
+// Output:
+// text
+
+// 7
+
+// But what if you want to pass an additional fixed argument?
+
+// For example, convert a binary string into an integer.
+// java
+
+// ToIntFunction<String> binary =
+//     s -> Integer.parseInt(s, 2);
+
+// System.out.println(binary.applyAsInt("101"));
+
+// Output:
+// text
+
+// 5
+
+// Why not simply use Integer::parseInt?
+
+// Because we need to supply an additional argument 2, which specifies the number system.
+
+// A lambda is more suitable here.
 
 
 
