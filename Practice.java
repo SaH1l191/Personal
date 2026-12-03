@@ -1,19 +1,23 @@
 
 import java.util.Arrays;
+import java.util.function.BiFunction;
+import java.util.function.BinaryOperator;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
+import java.util.function.BinaryOperator;
+import java.util.function.DoubleBinaryOperator;
 
 public class Practice {
 
     public static void main(String[] args) {
 
-        
         //contd from arrays....
-        
-        
         //fixed size length
         //left size array declarion and right side, size declartion 
         // int[]a  OR int a[] both valid 
-        
-        
         int[] arr = new int[3];//initially all values 0 
         int[] arr1 = {1, 2, 3};
 
@@ -67,45 +71,41 @@ public class Practice {
         copy[0] = 7;
         // System.out.println(a[0]); // 99
 
-        System.out.println(Arrays.toString(a));
-        System.out.println(Arrays.deepToString(marks));
-
+        // System.out.println(Arrays.toString(a));
+        // System.out.println(Arrays.deepToString(marks));
         // Arrays.equals(a, b)	Compares corresponding elements in order
         //Arrays.deepEquals(a, b)	Compares nested array contents recursively.
         // Arrays.sort(a)	Sorts the original array in place. Returns void.
         //Arrays.binarySearch(a, key)	Searches a sorted array.
         // Arrays.copyOf(a, newLength)	Creates a separate array, truncating or padding with default values.
         //Arrays.fill(a, value)	Assigns the given value to every slot.
-
         // 3. equals()
         int[] c = {10, 20, 30};
         int[] d = {10, 20, 30};
-        System.out.println("equals: " + Arrays.equals(c, d));//true
+        // System.out.println("equals: " + Arrays.equals(c, d));//true
 
         // 4. deepEquals()
         int[][] e = {{10, 20}, {30, 40}};
         int[][] f = {{10, 20}, {30, 40}};
-        System.out.println("deepEquals: " + Arrays.deepEquals(e, f));
+        // System.out.println("deepEquals: " + Arrays.deepEquals(e, f));
 
         // 5. sort()
         int[] g = {50, 10, 40, 20, 30};
         Arrays.sort(g);
-        System.out.println("sort: " + Arrays.toString(g));
+        // System.out.println("sort: " + Arrays.toString(g));
 
         // 6. binarySearch()
         int index = Arrays.binarySearch(g, 30);
-        System.out.println("binarySearch: " + index);
+        // System.out.println("binarySearch: " + index);
 
         // 7. copyOf()
         int[] h = Arrays.copyOf(g, 7);
-        System.out.println("copyOf: " + Arrays.toString(h));
+        // System.out.println("copyOf: " + Arrays.toString(h));
 
         // 8. fill()
         int[] i = {1, 2, 3, 4};
         Arrays.fill(i, 99);
-        System.out.println("fill: " + Arrays.toString(i));
-
-
+        // System.out.println("fill: " + Arrays.toString(i));
 
         ///new int[-1]	Compiles, then throws NegativeArraySizeException
         /// 
@@ -127,17 +127,167 @@ public class Practice {
 
 
         int myArray2[] = {10, 20, 30};
-        
-
 
         //start from here :
-
         //enums : 
         enum PizzaSize {
             SMALL, MEDIUM, LARGE
         }
-        PizzaSize selected = PizzaSize.MEDIUM;
+        // PizzaSize size = PizzaSize.MEDIUM;
         //PizzaSize selected = null; also compiles because enums are reference types
+        //AS IT  is reference 
+
+        //== compares whether both references point to the same enum constant
+        //Java compares two references. It is perfectly valid to compare a null reference with an object reference
+        // System.out.println(size == PizzaSize.MEDIUM);// true
+        // System.out.println(size.equals(PizzaSize.MEDIUM)); // true
+        // size = null;
+        // System.out.println(size == PizzaSize.MEDIUM);      // false
+        // size.equals(PizzaSize.MEDIUM);                  // NullPointerException
+
+        //methods : 
+        // for (PizzaSize p :PizzaSize.values()){
+        //     System.out.println(p);
+        // }
+        // System.out.println(PizzaSize.valueOf("MEDIUM"));//string -> enum constants(case sensitive)
+        // System.out.println(PizzaSize.MEDIUM.toString());
+        // System.out.println(PizzaSize.MEDIUM.name()); //returs name of enum -> MEDIUM (returns a String )
+        // System.out.println(PizzaSize.MEDIUM.ordinal()); //prints 1
+        // System.out.println(PizzaSize.SMALL.compareTo(PizzaSize.LARGE)); //subtracts ordinal position
+        //By default, toString() returns the same value as name().
+        //can override toString() but not name() method 
+        enum Pizzza {
+            Small(100, 10.0), MEDIUM(250, 20.5), LARGE(390, 30.2);
+            private final int price;
+            private final double discountPrice;
+
+            Pizzza(int price, double discountPrice) {
+                this.price = price;
+                this.discountPrice = discountPrice;
+            }
+
+            public int getPrice() {
+                return price;
+            }
+
+            public double getDiscountPercent() {
+                return discountPrice;
+            }
+        }
+        // Pizzza p1 = Pizzza.LARGE;
+        // System.out.println(p1);//large
+        // System.out.println(Arrays.toString(p1.Small.values()));//small medium large
+
+        //q  -> 
+        // What is PizzaSize.values().length? ->3 (returns arrays )
+        // Does PizzaSize.valueOf("large") return LARGE? -> 
+        //No. It throws IllegalArgumentException because the lookup is case-sensitive.
+        //What does PizzaSize.LARGE.compareTo(PizzaSize.SMALL) tell you?
+        //poitive as large ordinal is greater 
+        //If you override MEDIUM.toString() to display "Medium size", does PizzaSize.valueOf("Medium size") work?
+        //No. valueOf() still expects "MEDIUM", the declared name
+        //What does PizzaSize s = null; System.out.println(s == PizzaSize.SMALL); print?
+        //false as refernce compaison works evn when s is null 
+        //java lambdas 
+        //A functional interface can absolutely be declared inside a class
+        //functional interface is an interface that contains exactly one abstract method
+        //Use functional interfaces when you want to pass behavior (logic) as an argument to a method.
+        //adv : You can change the behavior of a method without changing the method itself.
+        //Outside a class (top-level interface).
+        // Inside a class (member interface).
+        // Inside another interface
+        //eg-1
+        @FunctionalInterface
+        interface Operation {
+
+            double add(double a, double b);
+        }
+        Operation addd = (x, y) -> x + y;
+        // System.out.println(addd.add(2.0, 3.0));
+
+        //eg-2 
+        // 
+        // class Calculator {
+
+        //     @FunctionalInterface
+        //     interface Operation {
+        //         double calculate(double a, double b);
+        //     }
+
+        //     static double doOperation(double a, double b, Operation operation) {
+        //         return operation.calculate(a, b);
+        //     }
+
+        //     public static void main(String[] args) {
+        //         Operation add = (x, y) -> x + y;
+        //         Operation subtract = (x, y) -> x - y;
+        //         Operation multiply = (x, y) -> x * y;
+        //         Operation divide = (x, y) -> x / y;
+
+        //         // System.out.println(doOperation(12, 4, multiply));          // 48.0
+        //         // System.out.println(doOperation(12, 4, (x, y) -> x / y));   // 3.0
+        //     }
+        // }
+
+
+        //type A : function  – Take input and return outpu
+        //Method used: apply()
+        Function<String,Integer> returnLen = s -> s.length() ;
+        System.out.println(returnLen.apply("lllll"));
+
+        //tpye B. Predicate – Check a condition
+        Predicate<Integer>even = n -> n%2 == 0 ;
+        System.out.println(even.test(3)); //false 
+
+        //tpye c : Supplier – Produce a value
+        //Use when: You don't have any input, but want to generate or return a value.
+
+        Supplier<Double> random = () -> Math.random();
+        System.out.println(random.get());
+
+
+        //type  D. Consumer – Accept a value and perform an action
+        //You want to perform an operation on a value but don't need to return anything.
+
+        Consumer<String>print =s-> System.out.println("consumer printed "+s);
+        print.accept("Java");
+
+
+        //type E. BiFunction – Take two inputs and return a result
+        //You need two inputs and want to produce a result.
+
+        BiFunction<Integer, String, String> result =(n, s) -> s + n;
+        //firstArg :firstinput , secondArg:secondInput, third : return type 
+        System.out.println(result.apply(3, "A"));
+
+        //F. UnaryOperator – Input and output have the same type
+        //Use when: You want to modify a value but keep its type unchanged
+
+        UnaryOperator<String> change = s -> s.strip();
+        System.out.println(change.apply(" Java "));
+
+        //type F. BinaryOperator – Two inputs of the same type, same output type
+        BinaryOperator<Integer> addBi = (at, bt) -> at + bt;
+        System.out.println(addBi.apply(10, 20));
+
+
+        //H. DoubleBinaryOperator – Work with two primitive doubles
+        //You want to perform calculations using two double values
+        DoubleBinaryOperator mul = (ah,bh)->ah+bh;
+        System.out.println(mul.applyAsDouble(10.0, 20.0));
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     }
